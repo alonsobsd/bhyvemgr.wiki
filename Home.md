@@ -10,25 +10,25 @@ Bhyvemgr is a bhyve management GUI written in Freepascal/Lazarus on FreeBSD. It 
 * [Creating a virtual machine](new_vm)
 
 * [Global settings](global_settings)
-  * System
-  * Processor
-  * Memory
-  * ACPI
-  * Debugging
-  * TPM
-  * BIOS
-  * x86
+  * [System](global_settings_system)
+  * [Processor](global_settings_processor)
+  * [Memory](global_settings_memory)
+  * [ACPI](global_settings_acpi)
+  * [Debugging](global_settings_debugging)
+  * [TPM](global_settings_tpm)
+  * [BIOS](global_settings_bios)
+  * [x86](global_settings_x86)
 
 * [Device settings](device_settings)
-  * Audio
-  * Console
-  * Display
-  * Hostbridge
-  * Input
-  * LPC
-  * Network
-  * Passthru
-  * RNG
-  * Share folders
-  * Storage
-  * USB
+  * [Audio](device_settings_audio)
+  * [Console](device_settings_console)
+  * [Display](device_settings_display)
+  * [Hostbridge](device_settings_hostbridge)
+  * [Input](device_settings_input)
+  * [LPC](device_settings_lpc)
+  * [Network](device_settings_network)
+  * [Passthru](device_settings_passthru)
+  * [RNG](device_settings_rng)
+  * [Share folders](device_settings_share_folders)
+  * [Storage](device_settings_storage)
+  * [USB](device_settings_usb)
