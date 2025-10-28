@@ -5,6 +5,7 @@ Bhyvemgr is a bhyve management GUI written in Freepascal/Lazarus on FreeBSD. It 
 # User guides
 * [PCI passthru](pci_passthru)
 * [Share folder with virtio-9p](share_folder)
+* [Network configuration](network_config)
 * [Creating a virtual machine](new_vm)
 * [Creating a virtual machine from vm image](new_vm_image)
 * [Creating a virtual machine from cloud image](new_cloud_image)
