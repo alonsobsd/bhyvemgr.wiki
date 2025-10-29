@@ -1,0 +1,130 @@
+# Network configuration
+bhyvemgr can use two kind of network settings: *Quick network configuration* or *Optimal network configuration*. Choose one of them accord to your own needs. I recommend second one because it permits a complete network management of virtual machines.
+
+## Quick network configuration
+If you want use bhyve without many network features, you can create a bridge and add your ethernet interface to it. Keep in mind that you will need a DHCP/DHCPv6 server, SLAAC or a router with prefix delegation activated in your network environment if you want the virtual machine's network configuration to be assigned automatically. Otherwise, you'll need to manually configure the network settings for each virtual machine.
+
+Add the following lines to your **/etc/rc.conf** file:
+
+```sh
+cloned_interfaces="bridge0"
+ifconfig_bridge0_name="bhyve0"
+ifconfig_bhyve0="addm em0 up"
+ifconfig_bhyve0_descr="bhyve manager bridge"
+```
+
+If you want activate IPv6 support, add the following line:
+
+```sh
+ifconfig_em0_ipv6="inet6 accept_rtadv auto_linklocal"
+```
+
+Also you can set an IPv4 address when a virtual machine is created from a cloud image compatible with cloud-init or nuageinit. Don't forget add your subnet to bhyvemgr configuration.
+
+<img width="804" height="293" alt="image" src="https://github.com/user-attachments/assets/665b9392-809f-48a7-acda-9c9c52c52552" />
+
+If you set your subnet in bhyvemgr configuration, Static IPv4 settings section will be fulfil with some of your subnet data. They can be edited accord to your needs.
+
+<img width="745" height="782" alt="image" src="https://github.com/user-attachments/assets/dd4e130d-243a-4a79-9429-bf98650c0828" />
+
+Bhyvemgr add each tap/vtnet interface to **bhyve0** bridge when a virtual machine is started. The same way it deletes and removes tap interface when a virtual machine is stopped.
+
+## Optimal network configuration
+On another hand, if you want use bhyve with a better network features (DHCPD and DNS features) including NAT support, you need configure some additional services like dnsmasq and packet filter. Create a bridge and assign an IPv4 address to it. This will be used like a gateway by each virtual machine. A subnet **10.0.0.0/24** will be used in this guide.
+
+```sh
+# ee /etc/rc.conf
+```
+```sh
+gateway_enable="YES"
+cloned_interfaces="bridge0"
+ifconfig_bridge0_name="bhyve0"
+ifconfig_bhyve0="inet 10.0.0.1 netmask 255.255.255.0"
+ifconfig_bhyve0_descr="bhyve manager bridge"
+```
+
+If you want include IPv6 support we need to a IPv6 address (Unique Local Address) and some other configuration to your bridge interface. The best way to calculate a bhyve0 IPv6 address is from **Bhyve Manager Settings** window.
+
+<img width="789" height="293" alt="image" src="https://github.com/user-attachments/assets/73e6b683-ad88-4753-8b24-6d713f08d73b" />
+
+You need two things to calcule bhyve0 IPv6 Address: **bhyve0 MAC Adresss** and an **IPv6 prefix**. Keep in mind the IPv6 prefix will also be used in your Dnsmasq configuration later. 
+
+**IPv6 prefix** can be generated or calculated from **Bhyve Manager Settings** and this value must be saved to bhyvemgr configuration file because it is used to calculate virtual machines IPv6 address of each first network interface.
+
+**bhyve0 MAC Address** can be obtained from **ifconfig bhyve0** output.
+
+```sh
+# ifconfig bhyve0 | grep ether
+	ether 38:7c:fc:00:c6:11
+```
+
+In this guide, I will use **fd4d:39f0:0d6b:0001::** as IPv6 prefix and **38:7c:fc:00:c6:11** as bhyve0 MAC Address. Bhyvemgr will calculate **fd4d:39f0:0d6b:0001:3a7c:fcff:fe00:c611** (EUI-64 format) with these two values and it must be used as **bhyve0 IPv6 Address** into **/etc/rc.conf** file.
+
+Add the following lines to your **/etc/rc.conf** file:
+
+```sh
+ifconfig_bhyve0_ipv6="inet6 fd4d:39f0:0d6b:0001:3a7c:fcff:fe00:c611 prefixlen 64 autoconf accept_rtadv auto_linklocal"
+```
+
+The bhyve0 IPv6 address **fd4d:39f0:0d6b:0001:3a7c:fcff:fe00:c611** will also be used in your Dnsmasq configuration file.
+
+### Dnsmasq
+
+Dnsmasq is used for bring DHCP, Router Advertisements and DNS features to our virtual machine network environment. bhyvemgr will add *dhcp-host* and *host-record* entries to dnsmasq configuration (IPv4 address, IPv6 address resolution, MAC and VM name) when a virtual machine is created.
+
+Create some dnsmasq directories for store virtual machine config files. In this sample, I am using **acm** like my bhyvemgr user
+
+```sh
+# install -d -m 770 -o root -g wheel /usr/local/etc/dnsmasq.d
+# install -d -m 770 -o acm /usr/local/etc/dnsmasq.d/bhyvemgr
+```
+The following is the minimal dnsmasq configuration required.
+
+```sh
+# ee /usr/local/etc/dnsmasq.conf
+```
+```sh
+
+# General configuration
+
+port=53
+domain-needed
+no-resolv
+except-interface=lo0
+bind-interfaces
+local-service
+dhcp-authoritative
+domain=bsd.lan
+server=1.1.1.1
+server=1.0.0.1
+interface=bhyve0
+
+# IPv4 configuration
+
+dhcp-range=10.0.0.0,static,255.255.255.0,5m
+dhcp-option=option:router,10.0.0.1
+dhcp-option=option:dns-server,10.0.0.1
+
+# IPv6 configuration
+
+enable-ra
+dhcp-range=fd4d:39f0:0d6b:0001::,slaac,64,5m
+dhcp-option=option6:dns-server,[fd4d:39f0:0d6b:0001:3a7c:fcff:fe00:c611]
+
+# Load configuration files from bhyvemgr directory
+
+conf-dir=/usr/local/etc/dnsmasq.d/bhyvemgr/,*.conf
+```
+Add the IP address **10.0.0.1** to the **/etc/resolv.conf** file if you want each virtual machine name or subdomain (e.g., **fbsd15x64** or **fbsd15x64.bsd.lan**) to be resolved from the FreeBSD host.
+
+```sh
+# ee /etc/resolv.conf
+```
+```sh
+nameserver 10.0.0.1
+```
+Don't forget to add the following line to your **/etc/rc.conf** file:
+
+```sh
+dnsmasq_enable="YES"
+```
