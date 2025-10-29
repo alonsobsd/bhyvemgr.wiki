@@ -128,3 +128,51 @@ Don't forget to add the following line to your **/etc/rc.conf** file:
 ```sh
 dnsmasq_enable="YES"
 ```
+### PF configuration
+
+PF is used to bring packets filter and NAT features to our local environment. In this guide **em0** is used like a local interface and **10.0.0.0/24** subnet for virtual machines. **10.0.0.1** is the ip address used by **bhyve0** bridge and this is where dnsmasq is listening. Change it according your own needs. Take a look at the following PF configuration sample:
+
+```sh
+# ee /etc/pf.conf
+```
+```sh
+ext_if="em0"
+
+tcp_services={ ssh, http, https, ntp, domain}
+udp_services={ ntp, domain }
+ksm_service="1688"
+
+set block-policy return
+scrub in on $ext_if all fragment reassemble
+set skip on lo
+
+nat on $ext_if from 10.0.0.0/24 to any -> ($ext_if:0)
+
+block in all
+pass out quick keep state
+antispoof for $ext_if inet
+
+pass in inet proto icmp all icmp-type echoreq
+pass out inet proto icmp all icmp-type echoreq
+
+pass in inet proto tcp from 10.0.0.0/24 to any port $tcp_services flags S/SA keep state
+pass in inet proto udp from 10.0.0.0/24 to any port $udp_services
+pass in inet proto tcp from 10.0.0.0/24 to any port $ksm_service flags S/SA keep state
+pass in inet proto tcp from 10.0.0.1 to any port bootps flags S/SA keep state
+pass in inet proto tcp from 10.0.0.1 to any port bootpc flags S/SA keep state
+
+pass in quick on bhyve0 proto udp from port bootpc to port bootps keep state
+pass out quick on bhyve0 proto udp from port bootps to port bootps keep state
+
+pass in quick on bhyve0 proto icmp6
+pass in quick on bhyve0 proto udp from any port dhcpv6-client to any port dhcpv6-server
+pass out quick on bhyve0 proto udp from any port dhcpv6-server to any port dhcpv6-client
+```
+
+Don't forget to add the following line to your **/etc/rc.conf** file:
+
+```sh
+pf_enable="YES"
+```
+
+With this optimal configuration, bhyvemgr will add an entry for each virtual machine to dnsmasq. dnsmasq will then use this data to automatically assign network configuration. It will also provide DNS service to resolve each virtual machine's name or subdomain. Virtual machine traffic will be managed by packet filter (PF) rules.
