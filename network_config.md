@@ -21,7 +21,7 @@ ifconfig_em0_ipv6="inet6 accept_rtadv auto_linklocal"
 
 Also you can set an IPv4 address when a virtual machine is created from a cloud image compatible with cloud-init or nuageinit. Don't forget add your subnet to bhyvemgr configuration.
 
-<img width="804" height="293" alt="image" src="https://github.com/user-attachments/assets/665b9392-809f-48a7-acda-9c9c52c52552" />
+<img width="780" height="224" alt="image" src="https://github.com/user-attachments/assets/a0cf358d-af5d-4600-bdb8-f885f806a4a5" />
 
 If you set your subnet in bhyvemgr configuration, Static IPv4 settings section will be fulfil with some of your subnet data. They can be edited accord to your needs.
 
@@ -45,7 +45,7 @@ ifconfig_bhyve0_descr="bhyve manager bridge"
 
 If you want include IPv6 support we need to a IPv6 address (Unique Local Address) and some other configuration to your bridge interface. The best way to calculate a bhyve0 IPv6 address is from **Bhyve Manager Settings** window.
 
-<img width="789" height="293" alt="image" src="https://github.com/user-attachments/assets/73e6b683-ad88-4753-8b24-6d713f08d73b" />
+<img width="781" height="219" alt="image" src="https://github.com/user-attachments/assets/173cc490-931d-4902-8e65-e017afb1fb6d" />
 
 You need two things to calcule bhyve0 IPv6 Address: **bhyve0 MAC Adresss** and an **IPv6 prefix**. Keep in mind the IPv6 prefix will also be used in your Dnsmasq configuration later. 
 
@@ -168,6 +168,68 @@ pass in quick on bhyve0 proto icmp6
 pass in quick on bhyve0 proto udp from any port dhcpv6-client to any port dhcpv6-server
 pass out quick on bhyve0 proto udp from any port dhcpv6-server to any port dhcpv6-client
 ```
+Since version 1.13.0, bhyvemgr can management PF/NAT rules. Enable this new features from General settings
+
+<img width="786" height="122" alt="image" src="https://github.com/user-attachments/assets/7403b18c-92f5-4224-9bed-0ea1aa697304" /><br/>
+
+<img width="811" height="564" alt="image" src="https://github.com/user-attachments/assets/09159ed3-45ac-46de-83b0-6acbc53fb17c" />
+
+If you choose this way to management PF/NAT rules, use the following optimal PF configuration:
+
+```sh
+# ee /etc/pf.conf
+```
+
+```sh
+ext_if="em0"
+bridge_if="bhyve0"
+
+set block-policy return
+scrub in on $ext_if all fragment reassemble
+set skip on lo
+
+# bhyvemgr nat and rdr anchors
+nat-anchor "bhyvemgr-nat/*"
+rdr-anchor "bhyvemgr-rdr/*"
+
+block in all
+pass out quick on $ext_if
+# Uncomment the following rule if you want that traffic pass to virtual machines
+# when redirect rules are defined. It avoids add an income rule for each redirect
+# rule using PF rules admin of bhyvemgr
+# pass out quick on $bridge_if
+antispoof for $ext_if inet
+
+# bhyvemgr rules anchors
+anchor "bhyvemgr-in/*"
+anchor "bhyvemgr-out/*"
+
+# icmp/icmp6
+pass in on $ext_if proto { icmp icmp6 } from any to ($ext_if)
+pass out on $ext_if proto { icmp icmp6 } from any to any
+
+pass in on $bridge_if proto { icmp icmp6 } from any to any
+pass out on $bridge_if proto { icmp icmp6 } from any to any
+
+# slaac
+pass in quick on $bridge_if proto udp from any port dhcpv6-client to any port dhcpv6-server
+pass out quick on $bridge_if proto udp from any port dhcpv6-server to any port dhcpv6-client
+
+# dhcp server
+pass in quick on $bridge_if proto udp from port bootpc to port bootps
+pass out quick on $bridge_if proto udp from port bootps to port bootps
+```
+Modify this file based on your own needs but don't forget keep bhyvemgr anchors.When everything is done, active PF/NAT support for each virtual machine from Modify virtual machine info option.
+
+<img width="596" height="296" alt="image" src="https://github.com/user-attachments/assets/580b44ed-53ee-4685-8b4c-e5a9bdd3db72" />
+
+And then define your rules from PF Rules option
+
+<img width="832" height="698" alt="image" src="https://github.com/user-attachments/assets/2874c9ab-64f9-4074-9f62-aedbaae44294" /><br/>
+
+<img width="789" height="515" alt="image" src="https://github.com/user-attachments/assets/374ce213-2ecd-4437-b492-3ea3b291bde6" />
+
+
 
 Don't forget to add the following line to your **/etc/rc.conf** file:
 
