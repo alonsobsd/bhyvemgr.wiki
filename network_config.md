@@ -221,7 +221,7 @@ pass out quick on $bridge_if proto udp from port bootps to port bootps
 ```
 Modify this file based on your own needs but don't forget keep bhyvemgr anchors.When everything is done, active PF/NAT support for each virtual machine from Modify virtual machine info option.
 
-<img width="596" height="296" alt="image" src="https://github.com/user-attachments/assets/580b44ed-53ee-4685-8b4c-e5a9bdd3db72" />
+<img width="629" height="317" alt="image" src="https://github.com/user-attachments/assets/a4ac716f-2ead-43ed-b740-356d4cd9828b" />
 
 And then define your rules from PF Rules option
 
