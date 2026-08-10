@@ -53,7 +53,7 @@ Apply new changes to configuration files
 
 # Virtual Machine directory changes
 
-We need apply new changes to virtual machines directories and files. In this example, VM directory was defined to /zroot/bhyvemgr
+We need apply new changes to virtual machines directories and files. In this example, **VM directory** was defined to **/zroot/bhyvemgr**
 
 ```
 # cd /zroot/bhyvemgr
@@ -63,14 +63,10 @@ We need apply new changes to virtual machines directories and files. In this exa
 ```
 
 # Configuration changes
-The new bhyvemgr configuration file is
-~/.config/gui.conf
+The new bhyvemgr configuration file has been renamed to **~/.config/bhyvemgr/gui.conf**. When you run new version of bhyvemgr, you will need to generate a new one. Some settings were removed in this new version. Save the new one and edit it using information from your oldest **~/.config/bhyvemgr/config.conf** file. Also, the new bhyvemgr version will generate a new **common.conf** file to **/usr/local/etc/bhyvemgrd**. This one will be used by bhyvemgr and bhyvemgrd.
 
 The bhyvemgrd configuration file is stored at:
-/usr/local/etc/bhyvrmgrd/daemon.conf
-
-The common configuration file used by bhyvemgr adn bhyvemgrd stored at:
-/usr/local/etc/bhyvrmgrd/common.conf
+**/usr/local/etc/bhyvrmgrd/daemon.conf**
 
 ## Notes
 TODO
