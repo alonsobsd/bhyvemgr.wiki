@@ -63,7 +63,13 @@ We need apply new changes to virtual machines directories and files. In this exa
 ```
 
 # Configuration changes
-The new bhyvemgr configuration file has been renamed to **~/.config/bhyvemgr/gui.conf**. When you run new version of bhyvemgr, you will need to generate a new one. Some settings were removed in this new version. Save the new one and edit it using information from your oldest **~/.config/bhyvemgr/config.conf** file. Also, the new bhyvemgr version will generate a new **common.conf** file to **/usr/local/etc/bhyvemgrd**. This one will be used by bhyvemgr and bhyvemgrd.
+The new bhyvemgr configuration file has been renamed to **~/.config/bhyvemgr/gui.conf**.
+
+When you run the new version of bhyvemgr for the first time, you will need to generate a new configuration file. Some settings from the previous version have been removed and are no longer supported.
+
+After generating the new gui.conf, save it and update it with any settings you still need from your previous **~/.config/bhyvemgr/config.conf** file.
+
+The new version of bhyvemgr will also generate a new **common.conf** file in **/usr/local/etc/bhyvemgrd**. This file contains settings shared by both bhyvemgr and bhyvemgrd.
 
 The bhyvemgrd configuration file is stored at:
 **/usr/local/etc/bhyvrmgrd/daemon.conf**
