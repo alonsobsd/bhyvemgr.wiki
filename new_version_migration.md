@@ -75,4 +75,4 @@ The bhyvemgrd configuration file is stored at:
 **/usr/local/etc/bhyvrmgrd/daemon.conf**
 
 ## Notes
-TODO
+Finishing all these tasks, you can continue reading [bhyvemgrd](https://github.com/alonsobsd/bhyvemgrd) and [bhyvemgr](https://github.com/alonsobsd/bhyvemgr) README files.
