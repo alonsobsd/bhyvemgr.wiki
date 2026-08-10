@@ -4,7 +4,7 @@
 
 - All virtual machines must be stopped
 - A bhyvemgrd installation from FreeBSD ports or packages
-- The bhyvemgr must be updated to v2.0.0
+- A bhyvemgr installation updated to v2.0.0
 - A bhyvemgr config files backup 
 
 ## Dnsmasq breaking change
