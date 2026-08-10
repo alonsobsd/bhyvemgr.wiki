@@ -8,3 +8,4 @@ Bhyvemgr is a bhyve management GUI written in Freepascal/Lazarus on FreeBSD. It 
 * [Network configuration](network_config)
 * [Creating a virtual machine](new_vm)
 * [Creating a virtual machine from vm image](new_vm_image)
+* [Migration from bhyvemgr v1.15.0 to v2.0.0](new_version_migration)
