@@ -27,7 +27,43 @@ Create the new configuration directories:
 # install -d -m 775 /usr/local/etc/dnsmasq.d/bhyvemgr-host
 # chown root:bhyvemgrd /usr/local/etc/dnsmasq.d/bhyvemgr-host
 ```
-TODO
+
+```
+cp -p /usr/local/etc/dnsmasq/bhyvemgr/* /usr/local/etc/dnsmasq/bhyvemgr-dhcp/
+cp -p /usr/local/etc/dnsmasq/bhyvemgr/* /usr/local/etc/dnsmasq/bhyvemgr-host/
+```
+```
+cd /usr/local/etc/dnsmasq/bhyvemgr-dhcp/
+chmod 644 *.conf
+chown :bhyvemgrd *.conf
+find * -type f -name "*.conf" -exec sed -i "" -e '/^host-record=/d' -e 's|dhcp-host=||g' "{}" \;
+```
+```
+cd /usr/local/etc/dnsmasq/bhyvemgr-host
+chmod 644 *.conf
+chown :bhyvemgrd *.conf
+find * -type f -name "*.conf" -exec sed -i "" -e '/^dhcp-host=/d' -e 's|host-record=||g' "{}" \;
+find * -type f -name "*.conf" -empty -delete -o -type f -name "*.conf" -exec sed -i "" 's/^\([^,]*\),\([^,]*\)$/\2 \1/' {} \;
+```
+
+# Virtual Machine path
+
+```
+cd /zroot/bhyvemgr
+chown -R :bhyvemgrd *
+find * -type f -exec chmod 640 "{}" \;
+find * -type d -exec chmod 750 "{}" \;
+```
+
+# Configuration path
+The new bhyvemgr configuration file is
+~/.config/gui.conf
+
+The bhyvemgrd configuration file is stored at:
+/usr/local/etc/bhyvrmgrd/daemon.conf
+
+The common configuration file used by bhyvemgr adn bhyvemgrd stored at:
+/usr/local/etc/bhyvrmgrd/common.conf
 
 ## Notes
 TODO
