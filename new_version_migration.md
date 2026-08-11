@@ -33,19 +33,19 @@ Create the new configuration directories:
 Copy virtual machines configuration files to new directories
 
 ```
-# cp -p /usr/local/etc/dnsmasq/bhyvemgr/* /usr/local/etc/dnsmasq/bhyvemgr-dhcp/
-# cp -p /usr/local/etc/dnsmasq/bhyvemgr/* /usr/local/etc/dnsmasq/bhyvemgr-host/
+# cp -p /usr/local/etc/dnsmasq.d/bhyvemgr/* /usr/local/etc/dnsmasq.d/bhyvemgr-dhcp/
+# cp -p /usr/local/etc/dnsmasq.d/bhyvemgr/* /usr/local/etc/dnsmasq.d/bhyvemgr-host/
 ```
 Apply new changes to configuration files
 
 ```
-# cd /usr/local/etc/dnsmasq/bhyvemgr-dhcp/
+# cd /usr/local/etc/dnsmasq.d/bhyvemgr-dhcp/
 # chmod 644 *.conf
 # chown :bhyvemgrd *.conf
 # find * -type f -name "*.conf" -exec sed -i "" -e '/^host-record=/d' -e 's|dhcp-host=||g' "{}" \;
 ```
 ```
-# cd /usr/local/etc/dnsmasq/bhyvemgr-host
+# cd /usr/local/etc/dnsmasq.d/bhyvemgr-host
 # chmod 644 *.conf
 # chown :bhyvemgrd *.conf
 # find * -type f -name "*.conf" -exec sed -i "" -e '/^dhcp-host=/d' -e 's|host-record=||g' "{}" \;
