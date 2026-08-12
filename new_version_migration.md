@@ -1,4 +1,4 @@
-# Migration from bhyvemgr 1.15.0 to 2.0.0
+# Migration from bhyvemgr 1.15.0 to 2.0.0 or later
 
 ## Requirements
 
@@ -25,6 +25,7 @@ hostsdir=/usr/local/etc/dnsmasq.d/bhyvemgr-host/
 Create the new configuration directories:
 
 ```
+# chmod 755 /usr/local/etc/dnsmasq.d
 # install -d -m 775 /usr/local/etc/dnsmasq.d/bhyvemgr-dhcp
 # chown root:bhyvemgrd /usr/local/etc/dnsmasq.d/bhyvemgr-dhcp
 # install -d -m 775 /usr/local/etc/dnsmasq.d/bhyvemgr-host
@@ -57,6 +58,8 @@ Apply new changes to configuration files
 We need apply new changes to virtual machines directories and files. In this example, **VM directory** was defined to **/zroot/bhyvemgr**
 
 ```
+# cd /zroot
+# chmod 755 bhyvemgr
 # cd /zroot/bhyvemgr
 # chown -R :bhyvemgrd *
 # find * -type f -exec chmod 640 "{}" \;
