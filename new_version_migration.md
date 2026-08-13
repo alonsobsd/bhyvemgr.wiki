@@ -52,7 +52,11 @@ Apply new changes to configuration files
 # find * -type f -name "*.conf" -exec sed -i "" -e '/^dhcp-host=/d' -e 's|host-record=||g' "{}" \;
 # find * -type f -name "*.conf" -empty -delete -o -type f -name "*.conf" -exec sed -i "" 's/^\([^,]*\),\([^,]*\)$/\2 \1/' {} \;
 ```
+Restart dnsmasq service
 
+```
+# service dnsmasq restart
+```
 # Virtual Machine directory changes
 
 We need apply new changes to virtual machines directories and files. In this example, **VM directory** was defined to **/zroot/bhyvemgr**
