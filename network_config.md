@@ -78,6 +78,17 @@ Create some dnsmasq directories for store virtual machine config files. In this 
 # install -d -m 770 -o root -g wheel /usr/local/etc/dnsmasq.d
 # install -d -m 770 -o acm /usr/local/etc/dnsmasq.d/bhyvemgr
 ```
+
+Or since bhyvemgr v2.0.0
+
+```console
+# install -d -m 755 -o root -g wheel /usr/local/etc/dnsmasq.d
+# install -d -m 775 /usr/local/etc/dnsmasq.d/bhyvemgr-dhcp
+# install -d -m 775 /usr/local/etc/dnsmasq.d/bhyvemgr-host
+# chown root:bhyvemgrd /usr/local/etc/dnsmasq.d/bhyvemgr-dhcp
+# chown root:bhyvemgrd /usr/local/etc/dnsmasq.d/bhyvemgr-host
+```
+
 The following is the minimal dnsmasq configuration required.
 
 ```sh
@@ -115,6 +126,13 @@ dhcp-option=option6:dns-server,[fd4d:39f0:0d6b:0001:3a7c:fcff:fe00:c611]
 
 conf-dir=/usr/local/etc/dnsmasq.d/bhyvemgr/,*.conf
 ```
+Since bhyvemgr v2.0.0, replace the last line with the following
+
+```
+dhcp-hostsdir=/usr/local/etc/dnsmasq.d/bhyvemgr-dhcp/
+hostsdir=/usr/local/etc/dnsmasq.d/bhyvemgr-host/
+```
+
 Add the IP address **10.0.0.1** to the **/etc/resolv.conf** file if you want each virtual machine name or subdomain (e.g., **fbsd15x64** or **fbsd15x64.bsd.lan**) to be resolved from the FreeBSD host.
 
 ```sh
