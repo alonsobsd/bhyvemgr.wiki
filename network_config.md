@@ -117,7 +117,6 @@ dhcp-option=option6:dns-server,[fd4d:39f0:0d6b:0001:3a7c:fcff:fe00:c611]
 
 # Load configuration files from bhyvemgr directories
 
-```
 dhcp-hostsdir=/usr/local/etc/dnsmasq.d/bhyvemgr-dhcp/
 hostsdir=/usr/local/etc/dnsmasq.d/bhyvemgr-host/
 ```
