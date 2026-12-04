@@ -231,7 +231,7 @@ Modify this file based on your own needs but don't forget keep bhyvemgr anchors.
 
 And then define your rules from PF Rules option
 
-<img width="832" height="698" alt="image" src="https://github.com/user-attachments/assets/2874c9ab-64f9-4074-9f62-aedbaae44294" /><br/>
+<img width="824" height="683" alt="image" src="https://github.com/user-attachments/assets/e35031be-a708-42c5-ba52-33189a8df1bd" />
 
 <img width="789" height="515" alt="image" src="https://github.com/user-attachments/assets/374ce213-2ecd-4437-b492-3ea3b291bde6" />
 
